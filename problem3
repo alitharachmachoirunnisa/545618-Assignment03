@@ -1,0 +1,94 @@
+#include <iostream>
+using namespace std;
+
+// Linear Search
+int linearSearch(int* arr, int n, int target) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+// Binary Search (iterative)
+int binarySearch(int* arr, int n, int target) {
+    int lo = 0;
+    int hi = n - 1;
+
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+
+        if (arr[mid] == target) {
+            return mid;
+        }
+        else if (arr[mid] < target) {
+            lo = mid + 1;
+        }
+        else {
+            hi = mid - 1;
+        }
+    }
+
+    return -1;
+}
+
+// Generate sorted array {0,2,4,...}
+int* generateSortedArray(int n) {
+    int* arr = new int[n];
+    for (int i = 0; i < n; i++) {
+        arr[i] = 2 * i;
+    }
+    return arr;
+}
+
+int main() {
+
+    int sizes[3] = {10, 100, 1000};
+
+    for (int s = 0; s < 3; s++) {
+
+        int n = sizes[s];
+        int* arr = generateSortedArray(n);
+
+        cout << "Array size: " << n << endl;
+
+        // ===== Case 1: value that exists =====
+        int target_exist = arr[n/2];
+
+        int linear_idx = linearSearch(arr, n, target_exist);
+        int binary_idx = binarySearch(arr, n, target_exist);
+
+        cout << "Search existing value: " << target_exist << endl;
+        cout << "Linear index : " << linear_idx << endl;
+        cout << "Binary index : " << binary_idx << endl;
+
+        if (linear_idx == binary_idx)
+            cout << "Result: MANTAP (both algorithms agree)" << endl;
+        else
+            cout << "Result: GAK MANTAP (results differ)" << endl;
+
+        cout << endl;
+
+        // ===== Case 2: value that does not exist =====
+        int target_not_exist = -1;
+
+        linear_idx = linearSearch(arr, n, target_not_exist);
+        binary_idx = binarySearch(arr, n, target_not_exist);
+
+        cout << "Search non-existing value: " << target_not_exist << endl;
+        cout << "Linear index : " << linear_idx << endl;
+        cout << "Binary index : " << binary_idx << endl;
+
+        if (linear_idx == binary_idx)
+            cout << "Result: MANTAP (both algorithms agree)" << endl;
+        else
+            cout << "Result: GAK MANTAP (results differ)" << endl;
+
+        cout << "-----------------------------------" << endl;
+
+        delete[] arr;
+    }
+
+    return 0;
+}
